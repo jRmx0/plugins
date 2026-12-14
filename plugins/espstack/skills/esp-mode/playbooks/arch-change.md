@@ -2,7 +2,7 @@
 
 A change to an existing `.espstack/architecture/`. The drafts and the diagram rules take no part.
 
-1. Read what changes from the request.
+1. Read what changes from the request. If the project's code shows the change, for example a better design found while coding, read that code too. The code proposes the change, and the manifest records it.
 2. If a requirement or a hardware fact changes, run `arch-brief`. A new feature starts here, with its requirement.
 3. Run `arch-manifest` in change mode.
 4. If a header is added, moved or removed, run `arch-interfaces`.
