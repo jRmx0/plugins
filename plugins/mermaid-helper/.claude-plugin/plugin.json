@@ -1,0 +1,12 @@
+{
+  "name": "mermaid-helper",
+  "version": "0.3.2",
+  "description": "Draft Mermaid diagrams with an agent and review them live in a browser viewer.",
+  "author": {
+    "name": "jRmx0",
+    "url": "https://github.com/jRmx0"
+  },
+  "homepage": "https://github.com/jRmx0/plugins/tree/development/plugins/mermaid-helper",
+  "repository": "https://github.com/jRmx0/plugins",
+  "keywords": ["mermaid", "diagrams", "agentflow", "flowchart"]
+}
