@@ -22,6 +22,7 @@ Read pstack's `poteto-mode` skill in full before anything else, and follow it. F
 - A step needs a fact that the brief lacks → add a question to `brief/open-questions.md`, in the format of `arch-brief`. Finish what you can, then run `arch-brief` before the next step. Never invent a fact.
 - A requirement or a hardware fact that the developer has not approved → the only point where the run stops to ask the developer. `arch-brief` asks, with the options and a recommendation.
 - A step's check passes → commit the step and go on. The PR is the human review.
+- Before opening a PR → run pstack's `no-comments` on the branch diff, then commit its result. It is not optional.
 - A hook blocks the end of the turn → fix the cause it reports, not the hook.
 - The developer asks for pair mode → after each step, show the result and wait for approval. If the developer asks for a commit, commit.
 - Starting any agent → `subagent_type: "espstack:esp-agent"`, and the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder.

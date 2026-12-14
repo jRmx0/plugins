@@ -7,7 +7,7 @@ An improve run makes the architecture of an existing project better after it gre
 - One tracking issue in the project repo holds the run: the number of rounds, and the done and the rejected ideas. The first round opens it, with a title that starts with `arch-improve:` and the number of rounds in its body, and creates the branch. A later round finds the open issue and checks out its branch.
 - The whole run is one branch and one PR. Each round pushes its commit to the branch.
 - Each round writes one comment on the tracking issue that starts with `Round <n>:`. The number of these comments is the number of rounds done. Other comments do not count.
-- After the last round, or after a round that finds nothing worth changing, the run ends and a loop stops. If the branch has a commit, open the PR to the project's `development`. Its body says `Closes` with the tracking issue and follows the project's own PR rules in its `CLAUDE.md`. The developer checks it on the board. If the branch has no commit, close the tracking issue as not planned, with no PR.
+- After the last round, or after a round that finds nothing worth changing, the run ends and a loop stops. If the branch has a commit, run pstack's `no-comments` on the branch diff, commit its result, and open the PR to the project's `development`. Its body says `Closes` with the tracking issue and follows the project's own PR rules in its `CLAUDE.md`. The developer checks it on the board. If the branch has no commit, close the tracking issue as not planned, with no PR.
 
 ## One round
 

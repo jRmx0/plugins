@@ -14,7 +14,7 @@ Brings a project with `.espstack/architecture/` up to the installed plugin, in o
 4. Compare `.github/workflows/espstack.yml` with `<plugin>/templates/espstack.yml`, and fix the project's copy. The project keeps its own branch names in `push.branches`.
 5. Build and run the host tests with `build-flash`. No flash is needed.
 6. Write the `version` of `<plugin>/.claude-plugin/plugin.json` to `.espstack/plugin-version`, as one line.
-7. Commit, one commit per fixed area at most. Open one PR to the project's `development`, by the project's own PR rules in its `CLAUDE.md`. The developer checks it on the board.
+7. Commit, one commit per fixed area at most. Run pstack's `no-comments` on the branch diff and commit its result. Open one PR to the project's `development`, by the project's own PR rules in its `CLAUDE.md`. The developer checks it on the board.
 
 The upgrade is done when all of these hold:
 
