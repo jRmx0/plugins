@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+version: 1
+id: cell
+subsystem: cellular
+feature: cellular
+layer: l1_links
+description: esp_modem DCE, PPP, AT sessions, redial
+hardware: [sim7600]
+uses: [platform_board.h, platform_gw_link.h]

@@ -1,0 +1,8 @@
+version: 1
+id: platform_clock
+subsystem: firmware
+feature: platform
+layer: platform
+description: Uptime from esp_timer
+idf_requires: [esp_timer]
+requirements: [NF-REQ-003]

@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+{version: 1, id: rmx_codec, subsystem: platform, feature: platform, layer: l2_codecs, description: 'COBS, CRC-16,
+    frames, firmware chunks, commands, NTRIP codec, recovery'}

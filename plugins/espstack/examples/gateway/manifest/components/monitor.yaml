@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+{version: 1, id: monitor, subsystem: server_link, feature: server_link, layer: l3_services, description: Monitor
+    sessions}

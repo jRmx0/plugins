@@ -1,0 +1,7 @@
+version: 1
+id: keys
+subsystem: core
+layer: drivers
+feature: input
+description: button driver
+requirements: [F-REQ-001]

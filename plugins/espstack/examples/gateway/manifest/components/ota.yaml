@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+version: 1
+id: ota
+subsystem: server_link
+feature: server_link
+layer: l3_services
+description: Firmware download over MQTT
+uses: [mqtt_link.h, remote_cmd.h, platform_rmx_codec.h]

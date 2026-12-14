@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+version: 1
+id: usage
+subsystem: server_link
+feature: server_link
+layer: l3_services
+description: Byte counters per link and topic
+interfaces:
+- {header: usage.h}
