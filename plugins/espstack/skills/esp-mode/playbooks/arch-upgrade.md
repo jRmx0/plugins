@@ -2,7 +2,7 @@
 
 Brings a project with `.espstack/architecture/` up to the installed plugin, in one run and one PR. The tools are in `<plugin>/tools/`.
 
-1. Run every CI check, the same commands as the reusable workflow:
+1. Install the tools' packages with `pip install -r <plugin>/requirements.txt`. Then run every CI check, the same commands as the reusable workflow:
    - `python <plugin>/tools/validate_brief.py --project .`
    - `python <plugin>/tools/validate_manifest.py .espstack/architecture/manifest`
    - `python <plugin>/tools/check_records.py --project .`

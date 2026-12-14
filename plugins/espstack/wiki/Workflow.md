@@ -58,7 +58,7 @@ A run has one tracking issue in the project repo, one branch and one PR. The fir
 
 A round looks first at what changed since the architecture was written: `features.yaml` and the brief against the manifest. Then it reads the checker output, the code and the `review` rules. A candidate counts only with evidence: a rule ID that it breaks, or a cost in the code at `file:line`, such as duplicated logic or a header that nobody uses. "Cleaner" or "for later" is not evidence. The round takes the candidate with the highest cost and makes one change through `arch-change` or pstack. Every check, the build and the host tests must pass. Then it commits and comments on the tracking issue with the evidence, the change and the rejected candidates.
 
-If no candidate has evidence, the round comments "nothing worth changing" and the run ends. This is a valid result. A round never changes the brief or the requirements. If a rule does not fit, the round reports it, because a rule change is a plugin change. The run ends with the PR to `development`, which closes the tracking issue.
+If no candidate has evidence, the round comments "nothing worth changing" and the run ends. This is a valid result. A round never changes the brief or the requirements. If a rule does not fit, the round reports it, because a rule change is a plugin change. The run ends with the PR to `development`, which closes the tracking issue. A run with no commit closes its tracking issue with no PR.
 
 ## A newer plugin: playbook `arch-upgrade`
 
