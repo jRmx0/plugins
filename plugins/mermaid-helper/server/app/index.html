@@ -126,6 +126,8 @@
   .draft .title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap;
                   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .draft .rename { flex: 1; margin: 2px 0; }
+  .draft .render-error { flex: none; width: 16px; height: 16px; border-radius: 50%; background: #b91c1c; color: #fff;
+                         font: bold 11px/16px sans-serif; text-align: center; cursor: help; }
   /* Row actions appear on hover or keyboard focus, beside the title: it shrinks, so its fade moves left of the button. */
   .acts { display: none; padding-right: 2px; }
   .draft:hover .acts, .draft:focus-within .acts, .draft.menu-open .acts { display: flex; }

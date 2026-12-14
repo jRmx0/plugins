@@ -1,6 +1,6 @@
 {
   "name": "mermaid-helper",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Draft Mermaid diagrams with an agent and review them live in a browser viewer.",
   "author": {
     "name": "jRmx0",

@@ -136,6 +136,13 @@ export function mountPanel({ openId, open, svgFor, status }) {
     const title = document.createElement('span');
     title.className = 'title'; title.textContent = d.title;
     a.append(title);
+    if (d.render?.state === 'error') {                      // the latest revision failed to render
+      const mark = document.createElement('span');
+      mark.className = 'render-error'; mark.textContent = '!';
+      mark.title = mark.ariaLabel = `Render error: ${d.render.message || 'unknown'}`;
+      mark.setAttribute('role', 'img');
+      a.append(mark);
+    }
     const acts = document.createElement('span');
     acts.className = 'acts';
     const more = button('more', 'More actions', () => openMenu(d, more));

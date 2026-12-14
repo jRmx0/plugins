@@ -371,6 +371,22 @@ describe("render results", () => {
     expect((await api("GET", `/api/drafts/${ev.data.id}`)).json.render.state).toBe("error");
   });
 
+  test("draft summaries carry the latest revision's render; a drafts event follows its result", async () => {
+    await noTabs();
+    const id = (await insert()).json.draft.id;
+    const row = async () => (await api("GET", "/api/drafts?all=1")).json.drafts.find((x: any) => x.id === id);
+    expect((await row()).render).toBe(null);
+    const tab = await openEvents();
+    await api("POST", `/api/drafts/${id}/revisions/1/render`, { state: "error", message: "Parse error", line: 2 }, V());
+    const ev = await tab.next("drafts");
+    expect(ev.data.drafts.find((x: any) => x.id === id).render).toEqual({ state: "error", rev: 1, message: "Parse error", line: 2 });
+    await noTabs();
+    await api("POST", `/api/drafts/${id}/revisions`, { source: "flowchart LR\n  a --> c\n" });
+    expect((await row()).render).toBe(null); // the error was for revision 1
+    await api("POST", `/api/drafts/${id}/revisions/2/render`, { state: "ok" }, V());
+    expect((await row()).render).toEqual({ state: "ok", rev: 2 });
+  });
+
   test("timeout when a tab is connected but silent; late result is still stored", async () => {
     await openEvents();
     const t0 = Date.now();
