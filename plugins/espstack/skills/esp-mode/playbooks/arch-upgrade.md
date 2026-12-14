@@ -13,9 +13,13 @@ Brings a project with `.espstack/architecture/` up to the installed plugin, in o
 3. Review pass. Take the rules in `<plugin>/rules/rules.yaml` that have `review` in `checked_by` and an area of `dependencies`, `structure`, `concurrency`, `hardware` or `interfaces`. Review each one against the manifest and the code. Fix a violation like a check failure. A rule that does not fit is reported in the PR, not changed. The diagram areas are left out, because they judge only the hand drafts of `arch-init`.
 4. Compare `.github/workflows/espstack.yml` with `<plugin>/templates/espstack.yml`, and fix the project's copy.
 5. Build and run the host tests with `build-flash`. No flash is needed.
-6. Write `.espstack/plugin-version`: one line, the `version` of `<plugin>/.claude-plugin/plugin.json`.
+6. Write the `version` of `<plugin>/.claude-plugin/plugin.json` to `.espstack/plugin-version`, as one line.
 7. Commit, one commit per fixed area at most. Open one PR to the project's `development`. The developer checks it on the board.
 
-The upgrade is done at three points: every check exits 0, the build and the host tests pass, and the stamp equals the plugin version.
+The upgrade is done when all of these hold:
 
-The plugin has no tags, so the old `rules.yaml` cannot be read reliably. So there is no diff of old and new rules: the review pass covers every area rule on each upgrade.
+- Every check exits 0.
+- The build and the host tests pass.
+- The stamp equals the plugin version.
+
+There is no diff of the old and the new rules. The plugin has no tags, so the old `rules.yaml` cannot be read reliably. The review pass covers every area rule on each upgrade.
