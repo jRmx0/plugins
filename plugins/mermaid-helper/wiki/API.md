@@ -124,7 +124,8 @@ One row of a draft list.
   notes: number,       // count of current (not deleted) notes
   pinned: boolean,
   archived: boolean,
-  link: string         // "http://127.0.0.1:4178/view/<id>"
+  link: string,        // "http://127.0.0.1:4178/view/<id>"
+  render: RenderResult | null  // stored result of the latest revision (state ok or error); null: none stored yet
 }
 ```
 
@@ -446,7 +447,7 @@ The daemon disables Bun's idle timeout on the stream (`server.timeout(req, 0)`) 
 | Event | Sent to | `data` | When |
 |---|---|---|---|
 | `hello` | the new stream | `{ api: number }` | On connect. A tab that sees a different `api` after reconnecting reloads *(builder's call)* |
-| `drafts` | all streams | `{ drafts: DraftSummary[] }`, every draft, as `GET /api/drafts?all=1` | Insert, new revision, restore, notes save, pin, archive, rename, delete |
+| `drafts` | all streams | `{ drafts: DraftSummary[] }`, every draft, as `GET /api/drafts?all=1` | Insert, new revision, restore, notes save, pin, archive, rename, delete, first render result of the latest revision |
 | `revision` | streams of that draft | `{ id, rev, created, restoredFrom?, source }` | New revision (modify, restore) |
 | `notes` | streams of that draft | `{ id, seq, notes: Note[] }`, full list, deleted included | Every notes save |
 | `render` | all streams | `{ id, rev, source }` | Every new revision; `draft_get_notes` with no stored result |

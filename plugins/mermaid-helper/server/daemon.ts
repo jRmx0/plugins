@@ -97,9 +97,11 @@ export function startDaemon(opts: DaemonOptions) {
   // ---- drafts ----
 
   async function summarize(m: Meta) {
-    const notes = (await store.readNotes(m.id)).notes.filter((n) => n.deleted === undefined).length;
+    const [notesFile, status] = await Promise.all([store.readNotes(m.id), store.readStatus(m.id)]);
+    const notes = notesFile.notes.filter((n) => n.deleted === undefined).length;
     const { id, title, project, changed, pinned, archived } = m;
-    return { id, title, project, rev: latest(m), changed, notes, pinned, archived, link: link(id) };
+    const rev = latest(m);
+    return { id, title, project, rev, changed, notes, pinned, archived, link: link(id), render: toResult(rev, status[rev]) };
   }
 
   async function allSummaries() {
@@ -272,6 +274,7 @@ export function startDaemon(opts: DaemonOptions) {
       if (accepted) {
         status[n] = b.state === "ok" ? { state: "ok", at: now() } : { state: "error", message: b.message, line: b.line, at: now() };
         await store.writeStatus(id, status);
+        if (n === latest(m)) await emitDrafts(); // the panel's error mark follows the latest render
       }
       return { accepted, result: toResult(n, status[n])! };
     });
