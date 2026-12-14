@@ -144,8 +144,8 @@ rules:
 
   - id: RULE-044
     area: concurrency
-    rule: "The priority and stack size of every application task are in one header that main owns, chosen against the priorities of the ESP-IDF system tasks. A component gets its numbers as arguments of its open or init call, and holds none of its own. The manifest lists the tasks without these numbers."
-    rationale: "Priority is a relation between tasks, so the whole order belongs in one file, as ESP-IDF keeps its own in esp_task.h. Each number written once cannot drift. Passing the numbers in keeps the component free of any dependency on main."
+    rule: "The priority and stack size of every application task are in one header that main owns. A component gets its numbers as arguments of its open or init call, and holds none of its own. Main initializes each component that owns a task first, with its numbers, before any other init. An init of it by a dependent later finds it started (RULE-022). The manifest lists the tasks without these numbers."
+    rationale: "Priority is a relation between tasks, so the whole order belongs in one file, as ESP-IDF keeps its own in esp_task.h. Each number written once cannot drift. Passing the numbers in keeps the component free of any dependency on main. Pick each value against the priorities of the ESP-IDF system tasks in the guide below."
     checked_by: [review]
     see:
       - https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/performance/speed.html#task-priorities
