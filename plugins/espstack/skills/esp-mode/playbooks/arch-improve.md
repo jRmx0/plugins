@@ -1,0 +1,23 @@
+# Arch improve
+
+An improve run makes the architecture of an existing project better after it grew, in small rounds. The developer asks for a run and can give the number of rounds. The default is 1. A round reads its state from GitHub, not from memory, so a run also works under `/loop`.
+
+## The run
+
+- One tracking issue in the project repo holds the run: the done and the rejected ideas. The first round opens it. A later round finds the open one.
+- The whole run is one branch and one PR.
+- After the last round, or after a round that finds nothing worth changing, the run ends. Then open the PR to the project's `development`, with `Closes` and the tracking issue. The developer checks it on the board.
+
+## One round
+
+1. Read the tracking issue: the ideas done and rejected so far.
+2. Find candidates. Start with what changed since the architecture was written: compare `features.yaml` and the brief with the manifest. Then read the output of `check_architecture.py --project .` and the code. Then apply the `review` rules of the areas `dependencies`, `structure`, `concurrency`, `hardware` and `interfaces`.
+3. Keep a candidate only with evidence: the rule ID it breaks, or a cost in the code now, at `file:line`. Examples of a cost: duplicated logic, a component with two reasons to change, a header that nobody uses, a feature in the wrong layer, a cycle that the code works around. "Cleaner", "more flexible" or "for later" is not evidence. Drop a candidate that the tracking issue already holds.
+4. If no candidate is left, comment "nothing worth changing" on the tracking issue and end the run, also inside a loop. This is a valid result.
+5. Take the candidate with the highest cost. Make one change, small enough to review in one sitting. A change to components, headers or layers goes through playbook `arch-change`. Code inside one component goes through pstack.
+6. Keep the behavior: every check of `check_architecture.py --project .` and the other CI checks pass, and the build and the host tests pass through `build-flash`.
+7. Commit. Then comment on the tracking issue: the evidence, the change, the commit, and each rejected candidate with its reason.
+
+## Out of scope
+
+Coding style, power and timing are not architecture. A round never changes the brief or the requirements. A rule that does not fit still holds: report it in the tracking issue, because a rule change is a plugin change.

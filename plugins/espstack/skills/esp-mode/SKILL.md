@@ -14,6 +14,7 @@ Read pstack's `poteto-mode` skill in full before anything else, and follow it. F
 
 - The project has no `.espstack/architecture/` → playbook `arch-init`.
 - A requirement, a hardware fact, a component, a header or a layer changes → playbook `arch-change`.
+- The developer asks for an improve run → playbook `arch-improve`.
 - `check_architecture.py --project .` reports only missing components → `arch-work-packages`.
 - Build, flash or read the serial log → `build-flash`.
 - Code inside one component → pstack's playbooks. Adding, merging or moving a component is a manifest change → `arch-change`. If the code shows a better design that the manifest does not hold, stop the code and run `arch-change` with what the code shows. Never let the code differ from the manifest silently.

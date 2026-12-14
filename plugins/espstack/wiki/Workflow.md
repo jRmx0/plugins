@@ -50,6 +50,16 @@ Every change, small or big, runs the same steps. A change can come from the code
 
 If the change only adds components, an architecture-only PR is enough, because CI passes with the new components missing. If the change moves or renames components that have code, the code follows on the same branch. CI fails until the code follows.
 
+### Improve rounds: playbook `arch-improve`
+
+After several features, the architecture can be wrong in ways that nobody knew at design time. The developer asks for an improve run, with a number of rounds. The default is 1. Each round makes one small change. A round reads its state from GitHub, so a run also works under `/loop`.
+
+A run has one tracking issue in the project repo, one branch and one PR. The first round opens the issue. The issue records the ideas that are done and the ideas that are rejected, so a later round does not undo an earlier one.
+
+A round looks first at what changed since the architecture was written: `features.yaml` and the brief against the manifest. Then it reads the checker output, the code and the `review` rules. A candidate counts only with evidence: a rule ID that it breaks, or a cost in the code at `file:line`, such as duplicated logic or a header that nobody uses. "Cleaner" or "for later" is not evidence. The round takes the candidate with the highest cost and makes one change through `arch-change` or pstack. Every check, the build and the host tests must pass. Then it commits and comments on the tracking issue with the evidence, the change and the rejected candidates.
+
+If no candidate has evidence, the round comments "nothing worth changing" and the run ends. This is a valid result. A round never changes the brief or the requirements. If a rule does not fit, the round reports it, because a rule change is a plugin change. The run ends with the PR to `development`, which closes the tracking issue.
+
 ## The hooks
 
 The plugin has two Claude Code hooks, in `hooks/`. They work only in a project with `.espstack/architecture/manifest/layers.yaml`. A missing component never triggers them.
