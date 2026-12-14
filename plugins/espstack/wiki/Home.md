@@ -223,7 +223,7 @@ You start with `/espstack:esp-mode`, the one entry point. It reads pstack's `pot
 | Part | Does |
 |---|---|
 | playbook `arch-init` | The first architecture: `arch-brief`, `arch-diagrams`, `arch-manifest`, `arch-interfaces`, each checked and committed, then an architecture-only PR ([Workflow](Workflow.md)) |
-| playbook `arch-change` | A change to an existing architecture: `arch-brief` if a requirement or hardware fact changes, `arch-manifest`, `arch-interfaces` if a header changes |
+| playbook `arch-change` | A change to an existing architecture: `arch-brief` if a requirement or hardware fact changes, `arch-manifest`, `arch-interfaces` if a header changes. It can read the project's own code to propose the change |
 | `arch-brief` | What the project builds. The only skill that asks the developer about the product or reads example code |
 | `arch-diagrams` | The five hand-drawn diagrams of `init` (§9.2) |
 | `arch-manifest` | In `init`, writes the manifest from the drafts until the generated diagrams match them (§4, §6). After `init`, a change edits the manifest directly |

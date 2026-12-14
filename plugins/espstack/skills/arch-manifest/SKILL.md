@@ -11,7 +11,7 @@ disable-model-invocation: true
 | init | `manifest/` does not exist yet | the drafts in `.espstack/architecture/draft/`. The manifest is right when the diagrams generated from it match them |
 | change | `manifest/` exists | the manifest itself. Do not read or update the drafts, and do not run `compare_diagrams.py` |
 
-Read the brief, and the drafts in init or the manifest in change mode, never the project's code. Write only `manifest/` and the generated `diagrams/`. In init, a draft that must change goes back to `arch-diagrams` first. What the project builds stays in `brief/world.yaml`: the manifest holds only the design and refers to the brief's ids.
+Read the brief, and the drafts in init or the manifest in change mode. In init, never read the project's code. In change mode, you can read the project's own code to propose the change, for example a better design that the code shows. The code never changes the architecture by itself: the change goes into the manifest, which is the record of the decision, and the manifest commit comes before the code. Write only `manifest/` and the generated `diagrams/`. In init, a draft that must change goes back to `arch-diagrams` first. What the project builds stays in `brief/world.yaml`: the manifest holds only the design and refers to the brief's ids.
 
 ## From the drafts to the manifest
 
@@ -64,7 +64,7 @@ The manifest is the record of the design: its structure, the component and file 
 
 ## Steps in change mode
 
-1. Read the brief and the manifest.
+1. Read the brief and the manifest. If the change comes from the code, also read the code that shows it.
 2. Edit the manifest for the change.
 3. Check it:
 

@@ -16,7 +16,7 @@ Read pstack's `poteto-mode` skill in full before anything else, and follow it. F
 - A requirement, a hardware fact, a component, a header or a layer changes → playbook `arch-change`.
 - `check_architecture.py --project .` reports only missing components → `arch-work-packages`.
 - Build, flash or read the serial log → `build-flash`.
-- Code inside one component → pstack's playbooks. Adding, merging or moving a component is a manifest change → `arch-change`.
+- Code inside one component → pstack's playbooks. Adding, merging or moving a component is a manifest change → `arch-change`. If the code shows a better design that the manifest does not hold, stop the code and run `arch-change` with what the code shows. Never let the code differ from the manifest silently.
 - A step needs a fact that the brief lacks → add a question to `brief/open-questions.md`, in the format of `arch-brief`. Finish what you can, then run `arch-brief` before the next step. Never invent a fact.
 - A requirement or a hardware fact that the developer has not approved → the only stop. `arch-brief` asks, with the options and a recommendation.
 - A step's check passes → commit the step and go on. The PR is the human review.
@@ -37,7 +37,7 @@ Read pstack's `poteto-mode` skill in full before anything else, and follow it. F
 
 ## Boundaries
 
-- The brief in `.espstack/architecture/brief/` is the ground truth. Only `arch-brief` writes it, reads example code or asks the developer about the product.
+- The brief in `.espstack/architecture/brief/` is the ground truth. Only `arch-brief` writes it, reads example code or asks the developer about the product. The project's own code is not example code: `arch-change` can read it to propose a change to the manifest.
 - After `arch-init`, the manifest is the only source of the architecture. Nobody edits the drafts in `draft/`, and the generated `diagrams/` are what a person reads.
 - One step at a time, in this checkout, on this branch: later steps read what earlier ones wrote.
 - Requirement IDs live in the brief, `features.yaml` and issue bodies, never in code or comments.

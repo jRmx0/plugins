@@ -40,7 +40,7 @@ A change goes in the same PR as the code that needs it. The architecture commit 
 
 ### The change: playbook `arch-change`
 
-Every change, small or big, runs the same steps:
+Every change, small or big, runs the same steps. A change can come from the code: if the agent finds a better design while coding, `arch-change` and `arch-manifest` read the project's own code to propose it. The code never changes the architecture by itself. The change goes into the manifest first.
 
 1. Run the `arch-brief` skill if a requirement or a hardware fact changes. A new feature starts here, with its requirement in the brief. The feature in `features.yaml` cites the requirement ID. The code does not.
 2. Run the `arch-manifest` skill. It edits the manifest and generates the diagrams again.
