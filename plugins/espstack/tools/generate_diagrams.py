@@ -298,11 +298,11 @@ def organigram(w, m):
 
 
 def tasks(m):
-    rows = [f"| `{t['id']}` | {t['component']} | {t.get('priority', '')} | {t.get('stack', '')} |" for t in m.get("tasks", [])]
-    rows += [f"| ISR `{i['id']}` | {i['component']} | {i['source']} | |" for i in m.get("isrs", [])]
+    rows = [f"| `{t['id']}` | {t['component']} | {t.get('description', '')} |" for t in m.get("tasks", [])]
+    rows += [f"| ISR `{i['id']}` | {i['component']} | raised by {i['source']} |" for i in m.get("isrs", [])]
     if not rows:
         return ""
-    return "\n\n| Task | Component | Priority | Stack |\n|---|---|---|---|\n" + "\n".join(rows)
+    return "\n\n| Task | Component | Purpose |\n|---|---|---|\n" + "\n".join(rows)
 
 
 def layering(w, m):

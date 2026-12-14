@@ -142,6 +142,14 @@ rules:
     rationale: "A medium-priority task can otherwise block a low-priority one that holds what a high-priority task needs: priority inversion."
     checked_by: [review]
 
+  - id: RULE-044
+    area: concurrency
+    rule: "The priority and stack size of every application task are in one header that main owns, chosen against the priorities of the ESP-IDF system tasks. A component gets its numbers as arguments of its open or init call, and holds none of its own. The manifest lists the tasks without these numbers."
+    rationale: "Priority is a relation between tasks, so the whole order belongs in one file, as ESP-IDF keeps its own in esp_task.h. Each number written once cannot drift. Passing the numbers in keeps the component free of any dependency on main."
+    checked_by: [review]
+    see:
+      - https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/performance/speed.html#task-priorities
+
   # --- Diagrams (every hand-drawn diagram) -------------------------------------------------------
   - id: RULE-050
     area: diagrams

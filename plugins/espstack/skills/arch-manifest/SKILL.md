@@ -31,7 +31,7 @@ Read the brief, and the drafts in init or the manifest in change mode. In init, 
 | Layering diagram: a layer | a layer in `layers.yaml`, ordered from the top; its label is its `id` with spaces; each component's `layer` |
 | a block drawn as one box | its subsystem's `layer`; the box is labeled with the subsystem's `id`, and its components' lines go to it (`main` is never drawn) |
 | a feature or a core group (not drawn yet) | an entry in `features.yaml`; its `api` headers are what other entries include |
-| Tasks and interrupts named in the drafts | `tasks`, `isrs` in `concurrency.yaml` |
+| Tasks and interrupts named in the drafts | `tasks`, `isrs` in `concurrency.yaml`, with no priority or stack size: those are in main's task header (RULE-044) |
 
 An ID is the name in snake_case, the same name everywhere (RULE-025): a draft box labeled "modem controller" is the component `modem_controller`. There is no `name` field.
 

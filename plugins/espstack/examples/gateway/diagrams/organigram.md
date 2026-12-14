@@ -83,13 +83,13 @@ flowchart TD
   class n_cellular,n_server_link,n_autopilot_link,n_app,n_platform owner
 ```
 
-| Task | Component | Priority | Stack |
-|---|---|---|---|
-| `ntrip` | ntrip | 6 | 4096 |
-| `cell_wd` | cell | 5 | 4096 |
-| `remote_cmd` | remote_cmd | 4 | 6144 |
-| `supervisor` | supervisor | 3 | 6144 |
-| `gw_tick` | metrics | 3 | 6144 |
-| `ota` | ota | 3 | 12288 |
-| `devcert` | devcert | 3 | 6144 |
-| `gw_signal` | metrics | 2 | 4096 |
+| Task | Component | Purpose |
+|---|---|---|
+| `ntrip` | ntrip |  |
+| `cell_wd` | cell |  |
+| `remote_cmd` | remote_cmd |  |
+| `supervisor` | supervisor |  |
+| `gw_tick` | metrics |  |
+| `ota` | ota |  |
+| `devcert` | devcert |  |
+| `gw_signal` | metrics |  |
