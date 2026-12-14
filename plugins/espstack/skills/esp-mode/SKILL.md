@@ -13,7 +13,7 @@ Read pstack's `poteto-mode` skill in full before anything else, and follow it. F
 ## Triggers
 
 - The project has no `.espstack/architecture/` → playbook `arch-init`.
-- `.espstack/architecture/` exists and `.espstack/plugin-version` is missing or older than the `version` of `<plugin>/.claude-plugin/plugin.json` → playbook `arch-upgrade`, before any other work.
+- `.espstack/architecture/` exists and `.espstack/plugin-version` is missing or older than the `version`, compared as numbers part by part, of `<plugin>/.claude-plugin/plugin.json` → playbook `arch-upgrade`, before any other work.
 - A requirement, a hardware fact, a component, a header or a layer changes → playbook `arch-change`.
 - The developer asks for an improve run → playbook `arch-improve`.
 - `check_architecture.py --project .` reports only missing components → `arch-work-packages`.

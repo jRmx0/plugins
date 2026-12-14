@@ -49,7 +49,7 @@ rules:
 
   - id: RULE-012
     area: hardware
-    rule: "A driver adapts its hardware to a small, uniform interface, and higher components use only that interface. On the component interface of a drivers-layer component, a function is <header>_open, <header>_close, <header>_read, <header>_write or <header>_ioctl_<action> (one typed function per action). Open is safe to call twice, close brings the hardware to its safe state, and recovery is close then open. When another component recovers the driver, close is in its own header <id>_close.h, which holds only <id>_close."
+    rule: "A driver adapts its hardware to a small, uniform interface, and higher components use only that interface. On the component interface of a drivers-layer component, a function is <header>_open, <header>_close, <header>_read, <header>_write or <header>_ioctl_<action> (one typed function per action). Open is safe to call twice, close brings the hardware to its safe state, and recovery is close then open. A driver that no component recovers needs no close. When another component recovers the driver, close is in its own header <id>_close.h, which holds only <id>_close."
     rationale: "A driver is an adapter. With a stable interface the hardware, or the whole platform, can change below it while the code above stays the same. Stacked adapters cost a little memory and time; that is usually worth it."
     checked_by: [check_architecture, review]
 
@@ -138,7 +138,7 @@ rules:
 
   - id: RULE-043
     area: concurrency
-    rule: "Task and interrupt priorities follow the importance of the work, and less important work never holds a resource a more important task waits for."
+    rule: "Task and interrupt priorities follow the importance of the work, and less important work never holds a resource a more important task waits for. The exception is a mutex with priority inheritance, held for a short, bounded time."
     rationale: "A medium-priority task can otherwise block a low-priority one that holds what a high-priority task needs: priority inversion."
     checked_by: [review]
 
