@@ -34,7 +34,7 @@ WORLD = {
 FULL = dict(copy.deepcopy(MANIFEST), **{
     "aspects": [{"device": "nor", "bus": "spi2", "title": "storage", "names": ["images", "fonts"]},
                 {"device": "phone", "bus": "wifi", "names": ["messages"]}],
-    "tasks": [{"id": "ui_task", "component": "ui", "priority": 3, "stack": 4096}],
+    "tasks": [{"id": "ui_task", "component": "ui", "description": "Draws the screen."}],
 })
 FULL["subsystems"] = [{"id": "core", "class": "owner", "description": "everything"},
                       {"id": "flash_driver", "class": "driver", "description": "flash"}]
@@ -169,7 +169,7 @@ class Render(unittest.TestCase):
         self.assertIn("class n_main main", text)
         self.assertIn("class n_flash driver", text)
         self.assertIn("class n_flash shared", text)
-        self.assertIn("| `ui_task` | ui | 3 | 4096 |", self.files["organigram"])
+        self.assertIn("| `ui_task` | ui | Draws the screen. |", self.files["organigram"])
 
     def test_organigram_owner_classes_match_software_blocks(self):
         org, swb = gd.classes("organigram"), gd.classes("software-block-diagram")

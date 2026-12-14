@@ -34,7 +34,7 @@ A folder of small files describes the design, one schema per kind of file; what 
 | `features.yaml` | `features` and `core`, the grouping of the code (§4.1). Each entry: `id`, `description`, `requirements` (at least one; a requirement in at most one entry) and `api: [{header, includes, implemented_by}]` | Folders, scope of headers, checker |
 | `layers.yaml` | `layers`, ordered from the top (application) to the bottom (platform), each with an optional `drivers: true` (at most one layer; the layer of the drivers); and `allow_sideways` | Layering diagram, validator |
 | `components/<id>.yaml` | One component; the file name is its `id`. `subsystem` (mandatory, a declared subsystem), `feature` (a feature or core group of `features.yaml`; required for every component except `main`), optional `lines` (contents shown as lines in its box), layer, `interfaces` (its public headers, each `{header, includes}`; `includes` lists headers of the same component), `uses` (headers of other components it includes), `idf_requires` (ESP-IDF or managed components), `hardware` (buses or devices of the brief), `requirements` (`F-REQ-nnn` or `NF-REQ-nnn`) | `uses` gives the component's edges: the organigram and the lines of the block and layering diagrams |
-| `concurrency.yaml` | `tasks`, `isrs`: owner component, priority, stack, source (optional file) | Task table under the organigram, the checker |
+| `concurrency.yaml` | `tasks`, `isrs`: owner component, purpose, source. Priority and stack size are in main's task header (RULE-044) (optional file) | Task table under the organigram, the checker |
 
 Validate:
 

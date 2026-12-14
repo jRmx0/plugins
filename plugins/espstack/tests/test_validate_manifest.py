@@ -36,7 +36,7 @@ MINIMAL = {
     "features": [{"id": "display", "description": "shows things", "requirements": ["F-REQ-001"]}],
     "core": [{"id": "storage", "description": "keeps things", "requirements": ["NF-REQ-002"],
               "api": [{"header": "storage.h", "implemented_by": "flash_drv"}]}],
-    "tasks": [{"id": "ui", "component": "ui", "priority": 3, "stack": 4096}],
+    "tasks": [{"id": "ui", "component": "ui"}],
 }
 
 
