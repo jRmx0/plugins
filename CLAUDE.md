@@ -16,3 +16,11 @@ One repo for all of jRmx0's Claude Code plugins. Each plugin lives in `plugins/<
 - No releases and no tags. Users and project CI follow `development`.
 - Before a PR, run the tests of each plugin you changed, then `claude plugin validate --strict plugins/<name>` for each and `claude plugin validate --strict .claude-plugin/marketplace.json`. If all of them pass, merge the PR yourself.
 - No evals. Review of the rules replaces them.
+
+## espstack
+
+- Scope: architecture only (layers, components, dependencies, interfaces, tasks, decisions, diagrams), ESP-IDF framework only (PlatformIO `framework = espidf` or `idf.py`). Not coding style, power or timing.
+- The pilot project is rmx-lt/rmx-mower-gateway ([rmx-lt/rmx-mower-gateway#120](https://github.com/rmx-lt/rmx-mower-gateway/issues/120)): prove each feature on it.
+- Rules are in our own words, each with an ID and a rationale. Public sources (Espressif docs URLs) may be cited.
+- Projects call the reusable CI workflow `.github/workflows/espstack.yml`. It runs the tools from `plugins/espstack/tools` on `development`.
+- Tests: in `plugins/espstack/`, run `pip install -r requirements.txt`, then `python -m unittest discover -s tests`.

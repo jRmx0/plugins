@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+version: 1
+id: bl_uart
+subsystem: autopilot_link
+feature: autopilot_link
+layer: l1_links
+description: Board link UART driver (planned)
+hardware: [uart2_board]
+interfaces:
+- {header: bl_uart.h}

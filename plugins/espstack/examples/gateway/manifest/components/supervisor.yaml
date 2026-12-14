@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+version: 1
+id: supervisor
+subsystem: app
+feature: supervision
+layer: l4_app
+description: Link state machine, recovery ladder, OTA confirm and report
+uses: [platform_gw_link.h, server_link_mqtt_link.h, cellular_cell.h, server_link_ota.h, gwstate.h, server_link_metrics.h,
+  autopilot_link_ntrip.h]

@@ -1,0 +1,6 @@
+version: 1
+id: main
+subsystem: core
+layer: app
+description: starts the device
+requirements: [F-REQ-001]

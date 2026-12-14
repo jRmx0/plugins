@@ -1,0 +1,9 @@
+version: 1
+layers:
+- id: app
+  description: starts the features
+- id: services
+  description: the features
+- id: platform
+  description: the core group
+  drivers: true

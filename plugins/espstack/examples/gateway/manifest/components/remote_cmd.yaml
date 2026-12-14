@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+version: 1
+id: remote_cmd
+subsystem: server_link
+feature: server_link
+layer: l3_services
+description: Command queue, registry and acks
+uses: [mqtt_link.h, platform_rmx_codec.h]
+interfaces:
+- {header: remote_cmd.h}

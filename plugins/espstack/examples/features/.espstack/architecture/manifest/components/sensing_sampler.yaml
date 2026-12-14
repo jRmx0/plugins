@@ -1,0 +1,8 @@
+version: 1
+id: sensing_sampler
+subsystem: firmware
+feature: sensing
+layer: services
+description: Takes the sample
+uses: [sensing_filter.h, platform.h]
+requirements: [F-REQ-001]

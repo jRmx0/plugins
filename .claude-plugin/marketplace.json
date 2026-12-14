@@ -6,6 +6,11 @@
   },
   "plugins": [
     {
+      "name": "espstack",
+      "source": "./plugins/espstack",
+      "description": "Architecture as code for ESP-IDF projects: rules, a blocking checker and generated diagrams."
+    },
+    {
       "name": "gh-helper",
       "source": "./plugins/gh-helper",
       "description": "Plan work in GitHub issues and fill every project board field."

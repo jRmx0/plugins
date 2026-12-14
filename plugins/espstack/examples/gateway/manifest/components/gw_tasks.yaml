@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../../../../schema/component.schema.json
+{version: 1, id: gw_tasks, subsystem: platform, feature: platform, layer: l0_platform, description: Task table and
+    liveness counters}
