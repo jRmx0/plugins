@@ -4,5 +4,11 @@
   "owner": {
     "name": "jRmx0"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "gh-helper",
+      "source": "./plugins/gh-helper",
+      "description": "Plan work in GitHub issues and fill every project board field."
+    }
+  ]
 }

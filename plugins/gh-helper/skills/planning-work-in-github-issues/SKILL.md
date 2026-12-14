@@ -1,0 +1,94 @@
+---
+name: planning-work-in-github-issues
+description: Use when starting a non-trivial code change in a repository with a GitHub remote, before creating a branch, commit or PR; when the plan for in-progress work changes, scope grows, or work is split, deferred or abandoned; and when about to write a TODO list, plan, open question or knowledge note into a repo markdown file.
+---
+
+# Planning Work in GitHub Issues
+
+## Overview
+
+GitHub Issues is the planning ground: every non-trivial change is written down as an issue **before** code, and the issue tracks the truth while work happens. Plans live on GitHub, not in local plan files. No approval wait: create the issue and proceed.
+
+**Where things go:** tasks, open questions, "not yet done" → issues (on the project board if the repo uses one). Facts, how-tos, decisions → the wiki if the project uses one (its `CLAUDE.md` says which): if it says pages live in `wiki/` folders, edit them there through PRs (never the GitHub wiki directly), otherwise edit the GitHub wiki; with no wiki, the README. Repo markdown is a short README, `CLAUDE.md` and, where used, `wiki/`.
+
+## When to Use
+
+- Any change that will get its own PR (feature, bugfix, refactor, docs set).
+- Plan changed mid-work → update the issue first, then continue.
+- **Skip** for typos, formatting, one-line config tweaks. Commit them directly or bundle into a related PR.
+
+## Workflow
+
+1. **Search first:** `gh issue list --search "<keywords>" --state all`. Reuse an existing issue instead of duplicating.
+2. **Create the issue** (body template below) with its type or labels, and put it on the project board if there is one (see Project Board).
+3. **Split if needed:** work with 2+ independently shippable parts → parent issue + one sub-issue per PR-sized part. Mark ordering with blocked-by.
+4. **Branch** `<issue#>-<short-slug>` (e.g. `42-gps-fix-timeout`), or the repo's branch convention if its `CLAUDE.md` names one. Set the board's status field to its in-progress option.
+5. **Implement.** On any plan change, edit the issue body (keep it the current truth) and add a comment saying what changed and why. Tick checklist items as they are done.
+6. **PR** body contains `Closes #<issue>` (one keyword per issue): every PR closes at least one **open** issue. `Refs` is only a mention, never the link. Steps after merge (deploy, server changes, live checks) go in their own issue, blocked by the implementation issue and closed by hand; such an issue has no PR. One issue never spans several PRs: split into sub-issues. If the work belongs to a closed issue, reopen it before opening or linking the PR (a PR linked to a closed issue moves it back to In Progress on the board). Parent closes when its last sub-issue closes; close it manually if not.
+7. Deferred/out-of-scope findings → new issue, not a TODO comment.
+8. **Knowledge learned** (verified facts, decisions, how-tos) → update the wiki page in the same change: in the repo's `wiki/` folder in the same PR when the project uses them, otherwise the wiki clone (commit and push).
+
+## Issue Body Template
+
+```markdown
+## Goal
+<why; the problem, one or two sentences>
+
+## Plan
+- [ ] <step>
+- [ ] <step>
+
+## Done when
+- <verifiable acceptance criterion>
+
+## Notes
+<constraints, links, decisions; append "Plan change (YYYY-MM-DD): ..." entries here>
+```
+
+Title: imperative, specific ("Add RTK fix timeout to GPS driver"), no `[feat]` prefixes (labels do that).
+
+## Types and Labels
+
+**Organization repos:** list types with `gh api orgs/<org>/issue-types --jq '.[].name'` and use `--type` (e.g. Task, Bug, Feature; Epic for parents). Use labels only for what types don't cover.
+
+**Personal repos** (no issue types): before first use, check `gh label list`; create missing ones with `gh label create <name> --color <hex> --description "..."`.
+
+| Group | Labels |
+|---|---|
+| Type (one) | `bug`, `enhancement`, `documentation`, `refactor`, `chore`, `epic` (parent issues) |
+| Area (repo-specific) | `area:<component>`, e.g. `area:firmware`, `area:server` |
+| Priority (optional) | `priority:high`, `priority:low` |
+
+Status is **not** a label: it is the board's Status field, plus open/closed and the linked PR.
+
+## Project Board
+
+If the repo is linked to a GitHub Project, every new issue goes on it with all its fields filled. **REQUIRED SUB-SKILL:** Use filling-project-board-fields after creating each issue and sub-issue. When work starts (step 4) or the plan changes, update the fields that no longer match.
+
+## Quick Reference (verified on gh 2.102)
+
+```bash
+gh issue create --title "..." --body-file plan.md --label enhancement,area:server
+gh issue create --title "..." --body-file sub.md --label enhancement --parent 41   # sub-issue
+gh issue edit 41 --add-sub-issue 43,44          # attach existing issues
+gh issue edit 44 --add-blocked-by 43            # ordering dependency
+gh issue edit 42 --body-file plan.md            # rewrite plan (keep current)
+gh issue comment 42 --body "Plan change: ..."   # record why
+gh issue view 41                                 # shows sub-issue progress
+```
+
+Write bodies to a temp file and use `--body-file`; multi-line `--body` breaks across shells. Older `gh` without `--parent`: `gh extension install yahsan2/gh-sub-issue`.
+
+## Common Mistakes
+
+| Mistake | Fix |
+|---|---|
+| Code first, issue written afterwards to match | Issue before branch, always |
+| Plan changed, issue left stale | Edit body + comment before continuing |
+| One giant issue for a multi-PR effort | Parent (Epic type or `epic` label) + sub-issues, one PR each |
+| Task list in parent body duplicating sub-issues | Use native sub-issues; GitHub shows progress |
+| `Closes #1, #2` | `Closes #1, closes #2`: keyword per issue |
+| PR for follow-up work linked to a closed issue | Reopen the issue first, then link it |
+| Local `plan.md` committed as the source of truth | Plan lives in the issue |
+| "Open items" / "not yet done" section in a README or wiki page | One issue each; the page links the issues |
+| Wiki or README edited, but it still describes the old state | Update the page in the same change |

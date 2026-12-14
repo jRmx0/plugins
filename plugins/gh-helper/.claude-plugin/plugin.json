@@ -1,0 +1,9 @@
+{
+  "name": "gh-helper",
+  "version": "0.0.1",
+  "description": "Plan work in GitHub issues and fill every project board field.",
+  "author": {
+    "name": "jRmx0"
+  },
+  "license": "Apache-2.0"
+}
