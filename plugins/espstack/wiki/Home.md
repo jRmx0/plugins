@@ -225,6 +225,7 @@ You start with `/espstack:esp-mode`, the one entry point. It reads pstack's `pot
 | playbook `arch-init` | The first architecture: `arch-brief`, `arch-diagrams`, `arch-manifest`, `arch-interfaces`, each checked and committed, then an architecture-only PR ([Workflow](Workflow.md)) |
 | playbook `arch-change` | A change to an existing architecture: `arch-brief` if a requirement or hardware fact changes, `arch-manifest`, `arch-interfaces` if a header changes. It can read the project's own code to propose the change |
 | playbook `arch-improve` | Improves the architecture of a grown project in small rounds, one change per round, each with evidence (a rule ID or a cost at `file:line`). One tracking issue and one PR per run. Works under `/loop` |
+| playbook `arch-upgrade` | Brings a project up to the installed plugin when `.espstack/plugin-version` is missing or older: every CI check, a review of the `review` rules of the non-diagram areas, the CI caller, the build and host tests, then the stamp, in one PR ([Workflow](Workflow.md)) |
 | `arch-brief` | What the project builds. The only skill that asks the developer about the product or reads example code |
 | `arch-diagrams` | The five hand-drawn diagrams of `init` (§9.2) |
 | `arch-manifest` | In `init`, writes the manifest from the drafts until the generated diagrams match them (§4, §6). After `init`, a change edits the manifest directly |

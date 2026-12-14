@@ -60,6 +60,21 @@ A round looks first at what changed since the architecture was written: `feature
 
 If no candidate has evidence, the round comments "nothing worth changing" and the run ends. This is a valid result. A round never changes the brief or the requirements. If a rule does not fit, the round reports it, because a rule change is a plugin change. The run ends with the PR to `development`, which closes the tracking issue.
 
+## A newer plugin: playbook `arch-upgrade`
+
+The rules, the schema and the tools change over time. A project records the plugin version that it follows in `.espstack/plugin-version`, one line. The playbook `arch-init` writes it at its end. If the stamp is missing or older than the installed plugin, `/espstack:esp-mode` runs the playbook `arch-upgrade` before any other work. The upgrade is one run and one PR:
+
+1. Run every CI check locally, with the same commands as the CI workflow.
+2. Fix each failure by the rule it names. A manifest or brief change goes through `arch-change`. Stale diagrams are generated again.
+3. Review the `review` rules of the five areas `dependencies`, `structure`, `concurrency`, `hardware` and `interfaces`. Review them against the manifest and the code. A violation is fixed like a check failure. A rule that does not fit is reported in the PR.
+4. Compare the CI caller with `templates/espstack.yml`, and fix it.
+5. Build and run the host tests with `build-flash`.
+6. Write the stamp, and open the PR to `development`. The developer checks it on the board.
+
+There is no diff of the old and the new rules. The plugin has no tags, so the agent cannot get the old `rules.yaml` reliably. The review pass covers every area rule on each upgrade. The diagram areas are left out, because they judge only the hand drafts of `arch-init`.
+
+CI already runs the newest tools at `@development`. So an upgrade also fixes what a red CI reports.
+
 ## The hooks
 
 The plugin has two Claude Code hooks, in `hooks/`. They work only in a project with `.espstack/architecture/manifest/layers.yaml`. A missing component never triggers them.
