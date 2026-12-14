@@ -20,7 +20,7 @@ Read pstack's `poteto-mode` skill in full before anything else, and follow it. F
 - Build, flash or read the serial log → `build-flash`.
 - Code inside one component → pstack's playbooks. Adding, merging or moving a component is a manifest change → `arch-change`. If the code shows a better design that the manifest does not hold, stop the code and run `arch-change` with what the code shows. Never let the code differ from the manifest silently.
 - A step needs a fact that the brief lacks → add a question to `brief/open-questions.md`, in the format of `arch-brief`. Finish what you can, then run `arch-brief` before the next step. Never invent a fact.
-- A requirement or a hardware fact that the developer has not approved → the only stop. `arch-brief` asks, with the options and a recommendation.
+- A requirement or a hardware fact that the developer has not approved → the only point where the run stops to ask the developer. `arch-brief` asks, with the options and a recommendation.
 - A step's check passes → commit the step and go on. The PR is the human review.
 - A hook blocks the end of the turn → fix the cause it reports, not the hook.
 - The developer asks for pair mode → after each step, show the result and wait for approval. If the developer asks for a commit, commit.
