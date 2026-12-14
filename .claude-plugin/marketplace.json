@@ -9,6 +9,11 @@
       "name": "gh-helper",
       "source": "./plugins/gh-helper",
       "description": "Plan work in GitHub issues and fill every project board field."
+    },
+    {
+      "name": "mermaid-helper",
+      "source": "./plugins/mermaid-helper",
+      "description": "Draft Mermaid diagrams with an agent and review them live in a browser viewer."
     }
   ]
 }
