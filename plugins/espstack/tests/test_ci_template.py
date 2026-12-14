@@ -43,6 +43,11 @@ class Template(unittest.TestCase):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
 
+    def test_upgrade_playbook_runs_every_check(self):
+        playbook = (ROOT / "skills/esp-mode/playbooks/arch-upgrade.md").read_text(encoding="utf-8")
+        for tool, args in template_commands():
+            self.assertIn(" ".join([f"python <plugin>/tools/{tool}", *args]), playbook)
+
     def test_runs_every_check(self):
         self.assertEqual([t for t, _ in template_commands()],
                          ["validate_brief.py", "validate_manifest.py", "check_records.py",
