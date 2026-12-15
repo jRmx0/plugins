@@ -11,6 +11,7 @@ Project facts come from the project, never from this skill. Board facts (pins, b
 ## Steps
 
 1. Build. With PlatformIO, `pio run -e <env>`. Otherwise `idf.py build`.
+   On Windows, run `idf.py` in PowerShell and remove `MSYSTEM` first (`Remove-Item Env:MSYSTEM -ErrorAction SilentlyContinue`). With `MSYSTEM` from Git Bash, `idf.py` prints "MSys/Mingw is no longer supported", builds nothing and exits 0. So exit code 0 is not proof: the output must end with the flash command that names the built `.bin`.
    PlatformIO builds from the gitignored `sdkconfig.<env>` when it exists, not from `sdkconfig.defaults`. If the build asks for a file or option that `sdkconfig.defaults` no longer has, move `sdkconfig.<env>` aside and build again.
 2. If the project has host tests, run them, for example `pio test -e native`.
 3. Flash only after both pass. With PlatformIO, `pio run -e <env> -t upload --upload-port <port>`. Otherwise `idf.py -p <port> flash`.
