@@ -98,7 +98,7 @@ The interfaces are the real header files, written before the code by the `arch-i
 - Two levels: the api headers of a feature or core group (in its header-only `<entry>_api` component) and the interface headers of a component. Only declared headers are public; private headers and `.c` files are not declared.
 - A header is named `<id>.h` or `<id>_<role>.h` (an api header: `<entry>.h` or `<entry>_<role>.h`), unique in the project; a function is `<header without .h>_<verb>`.
 - Full use: a user calls every function its headers declare, including those of the headers they include. A header nobody uses fails, so does a declared header with no file (`absent`) and a header in an `include/` folder that is not declared (`undeclared`).
-- Every api header has `<header>_init`, safe to call twice.
+- Every api header has `<header>_init`, safe to call twice. A test proves that, not a comment (RULE-022).
 - On the layer marked `drivers: true`, a component's interface has only `open`, `close`, `read`, `write` and `ioctl_<action>` functions. When another component recovers the driver, `close` is in its own header `<id>_close.h`, which holds only `<id>_close` (the one exception to the prefix) and is included only by that component; recovery is close then open.
 - A public header declares no non-const `extern` variable.
 

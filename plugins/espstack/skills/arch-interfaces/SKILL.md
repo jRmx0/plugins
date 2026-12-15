@@ -26,7 +26,7 @@ The rules of area `interfaces` and RULE-012 in `<plugin>/rules/rules.yaml` hold.
 - If a user of a header does not call a function, that function does not go in the header. When two users need different parts, split the header, or make the larger one include the smaller.
 - If the component's `idf_requires` does not have an ESP-IDF header, do not include it. Prefer your own types.
 - Keep declarations plain, one prototype each: the checker reads them with a regex. No function-like macros that expand to a declaration, no function-pointer return types, no declarations behind `#if`.
-- The only required comment is the one on `_init` that says it is safe to call twice. Other comments follow pstack's `no-comments`.
+- No comment is required. Write one only for a duty of the caller or for a reason that the code cannot show. What a function does is proved by a test. A safe second call of `_init` or `_open` is the default (RULE-022, RULE-012) and gets no comment.
 
 ```c
 #pragma once
@@ -39,7 +39,6 @@ extern "C" {
 
 typedef struct { int value; } sensing_sample_t;
 
-/** Prepare the feature. Safe to call twice. */
 esp_err_t sensing_init(void);
 
 esp_err_t sensing_read(sensing_sample_t *out);
