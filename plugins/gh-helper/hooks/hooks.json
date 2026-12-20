@@ -2,7 +2,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Bash|PowerShell|mcp__.*__issue_write",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
