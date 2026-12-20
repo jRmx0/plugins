@@ -41,7 +41,7 @@ Board ("issue is not on it", or a board field):
 gh project item-add <N> --owner <board-owner> --url <issue-url>
 gh project item-edit <N> --owner <board-owner> --url <issue-url> --field "<Field>" --value "<Option>"
 ```
-Older `gh` without `--url` on `item-edit`: get the item id from `gh project item-list <N> --owner <board-owner> --format json` and use `--id <item-id> --project-id <project-id> --field-id <field-id> --single-select-option-id <option-id>`.
+If `--url` fails (older `gh`, or "is not an item in project" for an issue of another owner): get the item id from `gh project item-list <N> --owner <board-owner> --format json` and use `--id <item-id> --project-id <project-id> --field-id <field-id> --single-select-option-id <option-id>`.
 
 ## When the script is wrong
 

@@ -10,6 +10,7 @@ FIELDS = [
     {"name": "Status", "dataType": "SINGLE_SELECT", "options": [{"name": "Todo"}]},
     {"name": "Area", "dataType": "SINGLE_SELECT", "options": [{"name": "Docs"}]},
     {"name": "Title", "dataType": "TITLE"},
+    {"name": "Effort", "dataType": "SINGLE_SELECT", "isIssueField": True},
 ]
 PINNED = [{"name": "Priority", "options": [{"name": "High"}]}, {"name": "Effort", "options": []}]
 

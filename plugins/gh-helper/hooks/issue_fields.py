@@ -39,7 +39,7 @@ query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){
 BOARD_QUERY = """
 query($id:ID!,$q:String!,$after:String){node(id:$id){... on ProjectV2{
   fields(first:50){nodes{
-    ... on ProjectV2FieldCommon{name dataType}
+    ... on ProjectV2FieldCommon{name dataType isIssueField}
     ... on ProjectV2SingleSelectField{options{name}}}}
   items(first:100,after:$after,query:$q){pageInfo{hasNextPage endCursor} nodes{
     content{... on Issue{url}}
@@ -93,7 +93,8 @@ def find_gaps(repo, boards):
             continue
         have = {(v.get("field") or {}).get("name") for v in item["fieldValues"]["nodes"] if v}
         for f in fields:
-            if f and f.get("dataType") in BOARD_TYPES and f["name"] not in have:
+            # An issue-field column is checked as a pinned field, not as a board field.
+            if f and f.get("dataType") in BOARD_TYPES and not f.get("isIssueField") and f["name"] not in have:
                 out.append(f'board "{board["title"]}" field "{f["name"]}": empty{options(f)}')
     return out
 
