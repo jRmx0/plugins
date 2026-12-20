@@ -1,6 +1,6 @@
 {
   "name": "gh-helper",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Plan work in GitHub issues and fill every issue field: type, pinned issue fields and board fields.",
   "author": {
     "name": "jRmx0"
