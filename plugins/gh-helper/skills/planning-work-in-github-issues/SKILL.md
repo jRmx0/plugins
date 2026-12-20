@@ -45,31 +45,23 @@ GitHub Issues is the planning ground: every non-trivial change is written down a
 <constraints, links, decisions; append "Plan change (YYYY-MM-DD): ..." entries here>
 ```
 
-Title: imperative, specific ("Add RTK fix timeout to GPS driver"), no `[feat]` prefixes (labels do that).
+Title: imperative, specific ("Add RTK fix timeout to GPS driver"), no `[feat]` prefixes (the type does that).
 
-## Types and Labels
+## Types, Fields and Labels
 
-**Organization repos:** list types with `gh api orgs/<org>/issue-types --jq '.[].name'` and use `--type` (e.g. Task, Bug, Feature; Epic for parents). Use labels only for what types don't cover.
+Read what the repo offers from GitHub. Do not assume it from memory or from another repo.
 
-**Personal repos** (no issue types): before first use, check `gh label list`; create missing ones with `gh label create <name> --color <hex> --description "..."`.
+- Type: read the repo's types with `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issueTypes(first:50){nodes{name description isEnabled}}}}'`. Set one with `--type`. A parent issue gets the type for parents, if the repo has one (often Epic).
+- Fields: the type, its pinned issue fields and the board fields come from the filling-issue-fields skill. **REQUIRED SUB-SKILL:** use it after you create each issue and sub-issue. When work starts (step 4) or the plan changes, update the fields that no longer match.
+- Labels: read them with `gh label list --json name,description`. Apply every label whose description fits the issue. Never create a label without the user's OK.
 
-| Group | Labels |
-|---|---|
-| Type (one) | `bug`, `enhancement`, `documentation`, `refactor`, `chore`, `epic` (parent issues) |
-| Area (repo-specific) | `area:<component>`, e.g. `area:firmware`, `area:server` |
-| Priority (optional) | `priority:high`, `priority:low` |
-
-Status is **not** a label: it is the board's Status field, plus open/closed and the linked PR.
-
-## Project Board
-
-If the repo is linked to a GitHub Project, every new issue goes on it with all its fields filled. **REQUIRED SUB-SKILL:** Use filling-project-board-fields after creating each issue and sub-issue. When work starts (step 4) or the plan changes, update the fields that no longer match.
+Status is **not** a label. It is the board's Status field, plus open/closed and the linked PR.
 
 ## Quick Reference (verified on gh 2.102)
 
 ```bash
-gh issue create --title "..." --body-file plan.md --label enhancement,area:server
-gh issue create --title "..." --body-file sub.md --label enhancement --parent 41   # sub-issue
+gh issue create --title "..." --body-file plan.md --type <Type> --label <label>
+gh issue create --title "..." --body-file sub.md --type <Type> --parent 41   # sub-issue
 gh issue edit 41 --add-sub-issue 43,44          # attach existing issues
 gh issue edit 44 --add-blocked-by 43            # ordering dependency
 gh issue edit 42 --body-file plan.md            # rewrite plan (keep current)
@@ -85,7 +77,7 @@ Write bodies to a temp file and use `--body-file`; multi-line `--body` breaks ac
 |---|---|
 | Code first, issue written afterwards to match | Issue before branch, always |
 | Plan changed, issue left stale | Edit body + comment before continuing |
-| One giant issue for a multi-PR effort | Parent (Epic type or `epic` label) + sub-issues, one PR each |
+| One giant issue for a multi-PR effort | Parent (the repo's parent type, often Epic) + sub-issues, one PR each |
 | Task list in parent body duplicating sub-issues | Use native sub-issues; GitHub shows progress |
 | `Closes #1, #2` | `Closes #1, closes #2`: keyword per issue |
 | PR for follow-up work linked to a closed issue | Reopen the issue first, then link it |
