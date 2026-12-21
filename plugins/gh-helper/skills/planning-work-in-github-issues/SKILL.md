@@ -25,8 +25,9 @@ GitHub Issues is the planning ground: every non-trivial change is written down a
 4. **Branch** `<issue#>-<short-slug>` (e.g. `42-gps-fix-timeout`), or the repo's branch convention if its `CLAUDE.md` names one. Set the board's status field to its in-progress option.
 5. **Implement.** On any plan change, edit the issue body (keep it the current truth) and add a comment saying what changed and why. Tick checklist items as they are done.
 6. **PR** body contains `Closes #<issue>` (one keyword per issue): every PR closes at least one **open** issue. `Refs` is only a mention, never the link. Steps after merge (deploy, server changes, live checks) go in their own issue, blocked by the implementation issue and closed by hand; such an issue has no PR. One issue never spans several PRs: split into sub-issues. If the work belongs to a closed issue, reopen it before opening or linking the PR (a PR linked to a closed issue moves it back to In Progress on the board). Parent closes when its last sub-issue closes; close it manually if not.
-7. Deferred/out-of-scope findings → new issue, not a TODO comment.
-8. **Knowledge learned** (verified facts, decisions, how-tos) → update the wiki page in the same change: in the repo's `wiki/` folder in the same PR when the project uses them, otherwise the wiki clone (commit and push).
+7. **Tick the plan before it closes.** When you open a PR, tick every plan step of each issue it closes that the PR completes. Write a dropped step as `- [x] ~~step~~ (dropped: reason)`. Do the same before you close an issue by hand. An issue never closes with `- [ ]` left: `Closes #n` closes it at merge, after the last moment anyone looks. A Stop hook lists the steps still open.
+8. Deferred/out-of-scope findings → new issue, not a TODO comment.
+9. **Knowledge learned** (verified facts, decisions, how-tos) → update the wiki page in the same change: in the repo's `wiki/` folder in the same PR when the project uses them, otherwise the wiki clone (commit and push).
 
 ## Issue Body Template
 
@@ -79,6 +80,7 @@ Write bodies to a temp file and use `--body-file`; multi-line `--body` breaks ac
 | Plan changed, issue left stale | Edit body + comment before continuing |
 | One giant issue for a multi-PR effort | Parent (the repo's parent type, often Epic) + sub-issues, one PR each |
 | Task list in parent body duplicating sub-issues | Use native sub-issues; GitHub shows progress |
+| Issue closed with `- [ ]` steps left | Before the PR or the close, tick each done step; write a dropped one as `- [x] ~~step~~ (dropped: reason)` |
 | `Closes #1, #2` | `Closes #1, closes #2`: keyword per issue |
 | PR for follow-up work linked to a closed issue | Reopen the issue first, then link it |
 | Local `plan.md` committed as the source of truth | Plan lives in the issue |

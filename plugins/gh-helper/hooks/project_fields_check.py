@@ -21,8 +21,8 @@ CREATE_CMD = re.compile(r"\bgh\s+issue\s+(create|transfer)\b")
 MAX_REPORTS = 2  # stop nagging about an issue after this many blocked stops
 
 
-def state_path(session):
-    return STATE_DIR / f"project-fields-{re.sub(r'[^\w-]', '_', session or 'default')}.json"
+def state_path(session, name="project-fields"):
+    return STATE_DIR / f"{name}-{re.sub(r'[^\w-]', '_', session or 'default')}.json"
 
 
 def load(path):
